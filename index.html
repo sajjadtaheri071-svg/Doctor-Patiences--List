@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Information Registration System</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://www.google.com/s2/u/0/favicons?domain=chatgpt.com"
+    />
+
+    <style>
+      body {
+        padding: 0;
+        margin: 0;
+        font-family: Arial;
+        text-align: center;
+        background: #f5f5f5;
+        min-height: 100vh;
+        /* backdrop-filter: blur(1px); */
+        background-color: #ffffff;
+        background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8 16c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm0-2c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6zm33.414-6l5.95-5.95L45.95.636 40 6.586 34.05.636 32.636 2.05 38.586 8l-5.95 5.95 1.414 1.414L40 9.414l5.95 5.95 1.414-1.414L41.414 8zM40 48c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm0-2c3.314 0 6-2.686 6-6s-2.686-6-6-6-6 2.686-6 6 2.686 6 6 6zM9.414 40l5.95-5.95-1.414-1.414L8 38.586l-5.95-5.95L.636 34.05 6.586 40l-5.95 5.95 1.414 1.414L8 41.414l5.95 5.95 1.414-1.414L9.414 40z' fill='%23000000' fill-opacity='0.06' fill-rule='evenodd'/%3E%3C/svg%3E");
+      }
+
+      button {
+        padding: 8px 16px;
+        margin: 6px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+
+      .prompt-btn {
+        background: #4caf50;
+        color: white;
+      }
+
+      button:hover {
+        filter: brightness(110%);
+      }
+
+      .modal-btn {
+        background: #2196f3;
+        color: white;
+      }
+
+      .edit-btn {
+        background: #ffc107;
+        color: white;
+      }
+
+      .delete-btn {
+        background: #f44336;
+        color: white;
+      }
+
+      table {
+        margin: 30px auto;
+        border-collapse: collapse;
+        width: 90%;
+        background: white;
+        /* float: right; */
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border: 1px solid #ccc;
+      }
+
+      th {
+        background: #333;
+        color: white;
+      }
+
+      tr {
+        transition: 0.3s;
+      }
+      tr:hover {
+        background-color: #e4e4e4;
+      }
+      /* modal */
+
+      .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        /* background-color: #333; */
+        /* background-o:; */
+        /* opacity: 50%; */
+        backdrop-filter: blur(6px);
+      }
+
+      .modal-content {
+        /* opacity: 100%; */
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        width: 320px;
+        position: relative;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .close-top {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        background: red;
+        color: white;
+      }
+
+      input {
+        width: 90%;
+        padding: 8px;
+        margin: 6px 0;
+      }
+
+      .add-btn {
+        background: green;
+        color: white;
+      }
+
+      .close-btn {
+        background: red;
+        color: white;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: space-between;
+        width: 90%;
+        margin: auto;
+      }
+      .bg {
+        height: 100%;
+        width: 100%;
+        background-color: #333;
+        opacity: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -999;
+      }
+      /* .edit-btn {
+        background-color: #2196f3;
+      } */
+    </style>
+  </head>
+
+  <body>
+    <h2>Information Registration System</h2>
+
+    <div class="buttons">
+      <h3>Patiences' Info:</h3>
+      <button class="modal-btn" onclick="openModal()">Add a person</button>
+    </div>
+
+    <table id="table">
+      <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Age</th>
+        <th>Address</th>
+        <th>Sickness Type</th>
+        <th>Phone Number</th>
+        <th>Edit / Delete</th>
+      </tr>
+    </table>
+
+    <!-- modal -->
+
+    <div class="modal" id="modal">
+      <div class="modal-content">
+        <button class="close-top" onclick="closeModal()">✖</button>
+
+        <h3>Add New Person</h3>
+
+        <input id="fname" placeholder="First Name" required /><br />
+        <input id="lname" placeholder="Last Name" required /><br />
+        <input id="age" type="number" placeholder="Age" required /><br />
+        <input id="address" placeholder="Address" required /><br />
+        <input id="sickness" placeholder="Sickness Type" />
+        <input id="phone" placeholder="Afghan Phone Number" required /><br />
+
+        <button class="add-btn" onclick="addFromForm()">Add</button>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+        <div class="bg" onclick="closeModal()"></div>
+      </div>
+    </div>
+    <div></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
